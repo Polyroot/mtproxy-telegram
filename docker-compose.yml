@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  mtproxy:
+    build: .
+    container_name: mtproxy-telegram
+    restart: unless-stopped
+    ports:
+      - "${SERVER_PORT:-8443}:443"
+      - "${STATS_PORT:-8888}:8888"
+    environment:
+      - SECRET=${MTPROXY_SECRET:-}
+      - SERVER_HOST=${SERVER_HOST:-193.124.46.72}
+      - SERVER_PORT=${SERVER_PORT:-8443}
+      - DOCKER_NETWORK=${DOCKER_NETWORK:-172.16.0.0/12}
+    volumes:
+      - mtproxy-data:/opt/mtproxy/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  mtproxy-data:
